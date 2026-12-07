@@ -3,6 +3,7 @@
 Página da grade mensal das saídas de campo, com o controle das cartas às escolas.
 
 - `conteudo/site.html`: a página. Não é publicada direto; só sai pela função com código.
+- `conteudo/cartas.html`: modelos das cartas do condomínio (Cambarah), em `/cartas`, atrás do mesmo código.
 - `api/pagina.js`: confere o código de acesso (variável `CODIGO`) e grava um cookie por 1 ano.
 - `api/escolas.js`: lê e grava o controle das cartas em Vercel Blob (`escolas/<id>/<momento>.json`, um arquivo por gravação; vale o mais recente).
 

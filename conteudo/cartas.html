@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Cartas do Condomínio · Figueira Branca</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+/* Mesma identidade da grade: papel creme, azul da congregação, Archivo na interface e Source Serif na carta. */
+:root{--ground:#EFEBE3;--surface:#FBF9F5;--line:#DCD5C7;--line2:#EAE4D8;--ink:#1B1A16;--ink2:#59564D;--ink3:#8A867A;
+--seg:#F6E2D0;--azul:#232E75;--azul-soft:#E4E6F3;--margem:#D9A9B4;
+--sh:0 1px 2px rgba(27,26,22,.06),0 8px 24px -16px rgba(27,26,22,.28);
+--ui:Archivo,Helvetica,Arial,sans-serif;--letra:"Source Serif 4",Georgia,serif;--corpo:1.15rem}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--ground:#16150F;--surface:#201E18;--line:#3A362D;--line2:#302C25;
+--ink:#F2EEE4;--ink2:#B8B2A3;--ink3:#8B8577;--seg:#4A2E17;--azul:#95A2E6;--azul-soft:#232750;--margem:#6E4E55;
+--sh:0 1px 2px rgba(0,0,0,.4),0 8px 24px -16px rgba(0,0,0,.9)}}
+:root[data-theme="dark"]{color-scheme:dark;--ground:#16150F;--surface:#201E18;--line:#3A362D;--line2:#302C25;
+--ink:#F2EEE4;--ink2:#B8B2A3;--ink3:#8B8577;--seg:#4A2E17;--azul:#95A2E6;--azul-soft:#232750;--margem:#6E4E55;
+--sh:0 1px 2px rgba(0,0,0,.4),0 8px 24px -16px rgba(0,0,0,.9)}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--ui);line-height:1.5;-webkit-font-smoothing:antialiased}
+.wrap{max-width:42rem;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px))}
+header{padding:28px 0 20px}
+.volta{display:inline-block;font-size:.8rem;font-weight:600;color:var(--azul);text-decoration:none;margin-bottom:18px}
+.volta:hover{text-decoration:underline}
+.eyebrow{font-size:.68rem;font-weight:600;text-transform:uppercase;letter-spacing:.14em;color:var(--ink3);margin:0 0 8px}
+h1{font-size:clamp(1.6rem,5vw,2.1rem);font-weight:700;letter-spacing:-.025em;margin:0;line-height:1.1;text-wrap:balance}
+.lede{font-family:var(--letra);margin:12px 0 0;color:var(--ink2)}
+h2{font-size:.68rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);margin:0 0 .7rem}
+section{margin-bottom:1.6rem}
+
+label{display:block;font-size:.76rem;font-weight:600;color:var(--ink2);margin-bottom:.25rem}
+input[type=text]{width:100%;font:inherit;font-size:1rem;padding:.6rem .7rem;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink)}
+input[type=text]:focus-visible{outline:2px solid var(--azul);outline-offset:1px;border-color:var(--azul)}
+.campos{display:grid;gap:.75rem;grid-template-columns:1fr 1fr}
+@media(max-width:28rem){.campos{grid-template-columns:1fr}}
+.dica{font-size:.75rem;color:var(--ink3);margin:.45rem 0 0}
+
+.escolha{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+.escolha button{font:inherit;font-weight:600;padding:.7rem .4rem;border-radius:6px;cursor:pointer;
+  border:1px solid var(--line);background:var(--surface);color:var(--ink);display:grid;gap:.1rem;line-height:1.25}
+.escolha button .k{font-size:1.1rem;font-weight:700}
+.escolha button .n{font-size:.72rem;color:var(--ink3);font-weight:500}
+.escolha button[aria-pressed=true]{background:var(--azul);border-color:var(--azul);color:var(--surface)}
+.escolha button[aria-pressed=true] .n{color:var(--surface);opacity:.85}
+.escolha button:focus-visible{outline:2px solid var(--azul);outline-offset:2px}
+
+.variar{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center}
+.variar .rot{font-size:.75rem;color:var(--ink2);min-width:6.5rem}
+.chip{font:inherit;font-size:.82rem;font-weight:600;padding:.3rem .75rem;border-radius:999px;cursor:pointer;
+  border:1px solid var(--line);background:var(--surface);color:var(--ink2)}
+.chip[aria-pressed=true]{background:var(--azul-soft);border-color:var(--azul);color:var(--azul)}
+.chip:focus-visible{outline:2px solid var(--azul);outline-offset:2px}
+
+.barra{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:space-between;margin-bottom:.6rem}
+.codigo{font-weight:700;font-size:.85rem;letter-spacing:.06em;color:var(--azul);background:var(--azul-soft);
+  border:1px solid var(--azul);border-radius:999px;padding:.25rem .75rem;font-variant-numeric:tabular-nums}
+.acoes{display:flex;gap:.4rem;flex-wrap:wrap}
+.acoes button{font:inherit;font-size:.8rem;font-weight:600;padding:.4rem .7rem;border-radius:6px;cursor:pointer;
+  border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.acoes button:focus-visible{outline:2px solid var(--azul);outline-offset:2px}
+
+.carta{background:var(--surface);border:1px solid var(--line);border-radius:3px;box-shadow:var(--sh);
+  padding:1.4rem 1.1rem 1.4rem 1.7rem;position:relative;overflow:hidden}
+.carta::before{content:"";position:absolute;top:0;bottom:0;left:.9rem;width:1px;background:var(--margem);opacity:.6}
+.bloco{font-family:var(--letra);font-size:var(--corpo);line-height:1.75;margin:0 0 1.05rem;cursor:pointer;border-radius:3px;transition:opacity .12s}
+.bloco:last-child{margin-bottom:0}
+.bloco.feito{opacity:.3}
+.bloco:focus-visible{outline:2px solid var(--azul);outline-offset:3px}
+.perguntas{margin:0 0 1.05rem;padding-left:1.1rem}
+.perguntas li{font-family:var(--letra);font-size:var(--corpo);line-height:1.75;margin-bottom:.2rem}
+.assina{font-family:var(--letra);font-size:var(--corpo);margin:0}
+.toque{font-size:.75rem;color:var(--ink3);margin:.7rem 0 0;text-align:center}
+
+.caixa{background:var(--surface);border:1px solid var(--line);border-radius:3px;box-shadow:var(--sh);overflow:hidden}
+.caixa-h{margin:0;padding:12px 18px;background:var(--seg);border-bottom:1px solid var(--line);font-size:.68rem;font-weight:600;text-transform:uppercase;letter-spacing:.14em;color:var(--ink2)}
+.passos{list-style:none;margin:0;padding:14px 18px;display:grid;gap:.6rem}
+.passos li{display:grid;grid-template-columns:1.4rem 1fr;gap:.5rem;font-family:var(--letra);font-size:.95rem;align-items:start}
+.passos .num{font-family:var(--ui);font-weight:700;color:var(--azul);font-variant-numeric:tabular-nums}
+.passos b{font-weight:600}
+.nota{margin:0;padding:12px 18px;border-top:1px solid var(--line);background:var(--ground);font-family:var(--letra);font-size:.9rem;color:var(--ink2)}
+
+.tabela-wrap{overflow-x:auto;padding:0}
+table{border-collapse:collapse;width:100%;font-size:.85rem;min-width:19rem}
+th,td{border-bottom:1px solid var(--line2);padding:.45rem .6rem;text-align:left}
+th{font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);font-weight:600;background:var(--ground)}
+td+td,th+th{border-left:1px solid var(--line2)}
+td.vazio{height:2rem}
+.mini{font-size:.75rem;color:var(--ink3);margin:.5rem 0 0}
+
+@media print{
+  @page{margin:2cm}
+  body{background:#fff;color:#000}
+  .naoimprime{display:none!important}
+  header{display:none}
+  .carta{border:none;padding:0;box-shadow:none;background:#fff}
+  .carta::before{display:none}
+  .bloco,.perguntas li,.assina{font-size:12pt;color:#000}
+  .bloco.feito{opacity:1}
+  .wrap{max-width:none;padding:0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="volta naoimprime" href="/">← Grade de campo</a>
+    <p class="eyebrow">Congregação Figueira Branca · Residencial Cambarah</p>
+    <h1>Cartas do Condomínio</h1>
+    <p class="lede">Escolha o modelo, confira o seu nome e copie. A carta aparece pronta, sem colchetes para preencher na hora de escrever.</p>
+  </header>
+
+  <section class="naoimprime">
+    <h2>1 · Seus dados</h2>
+    <div class="campos">
+      <div>
+        <label for="nome">Seu nome</label>
+        <input type="text" id="nome" placeholder="Como você assina" autocomplete="off">
+      </div>
+      <div>
+        <label for="canal">Canal de contato</label>
+        <input type="text" id="canal" placeholder="(canal do projeto)" autocomplete="off">
+      </div>
+    </div>
+    <p class="dica">Preencha uma vez só. Fica salvo neste aparelho.</p>
+  </section>
+
+  <section class="naoimprime">
+    <h2>2 · A carta desta casa</h2>
+    <div class="escolha" id="escolha-carta">
+      <button type="button" data-carta="A" aria-pressed="false"><span class="k">A</span><span class="n">Formal</span></button>
+      <button type="button" data-carta="B" aria-pressed="true"><span class="k">B</span><span class="n">Meio do caminho</span></button>
+      <button type="button" data-carta="C" aria-pressed="false"><span class="k">C</span><span class="n">Próxima</span></button>
+    </div>
+    <p class="dica">A letra de cada casa já vem marcada na sua lista. Você não precisa escolher.</p>
+  </section>
+
+  <section>
+    <div class="barra naoimprime">
+      <span class="codigo" id="codigo">B1-1</span>
+      <div class="acoes">
+        <button type="button" id="menor" aria-label="Diminuir a letra">A−</button>
+        <button type="button" id="maior" aria-label="Aumentar a letra">A+</button>
+        <button type="button" id="limpar">Limpar marcas</button>
+        <button type="button" id="copiar">Copiar</button>
+        <button type="button" id="imprimir">Imprimir/PDF</button>
+      </div>
+    </div>
+    <div class="carta" id="carta"></div>
+    <p class="toque naoimprime">Toque num parágrafo depois de copiá-lo para ele apagar e você não se perder.</p>
+  </section>
+
+  <section class="naoimprime">
+    <h2>3 · Variar (opcional)</h2>
+    <div class="variar" style="margin-bottom:.5rem">
+      <span class="rot">Por que escrevo</span>
+      <button type="button" class="chip" data-slot="porque" data-i="0" aria-pressed="true">1</button>
+      <button type="button" class="chip" data-slot="porque" data-i="1" aria-pressed="false">2</button>
+      <button type="button" class="chip" data-slot="porque" data-i="2" aria-pressed="false">3</button>
+    </div>
+    <div class="variar">
+      <span class="rot">Fecho</span>
+      <button type="button" class="chip" data-slot="fecho" data-i="0" aria-pressed="true">1</button>
+      <button type="button" class="chip" data-slot="fecho" data-i="1" aria-pressed="false">2</button>
+      <button type="button" class="chip" data-slot="fecho" data-i="2" aria-pressed="false">3</button>
+    </div>
+    <p class="dica">São 27 combinações. Anote o código na sua folha para dois vizinhos não receberem a mesma carta.</p>
+  </section>
+
+  <section class="naoimprime caixa">
+    <p class="caixa-h">Como funciona</p>
+    <ol class="passos">
+      <li><span class="num">1</span><span>Você <b>adota de 5 a 10 casas</b>. Depois de entregar a primeira rodada, pode pedir mais.</span></li>
+      <li><span class="num">2</span><span>Você recebe a <b>lista das suas casas</b>, já com a letra de cada uma.</span></li>
+      <li><span class="num">3</span><span>São <b>quatro cartas para a mesma casa</b>: esta de apresentação e mais três.</span></li>
+      <li><span class="num">4</span><span><b>Quem escreve a primeira escreve as outras três.</b> A mesma pessoa chega quatro vezes na mesma caixa.</span></li>
+      <li><span class="num">5</span><span>Marque na sua folha a <b>data de cada carta</b> que sair.</span></li>
+    </ol>
+    <p class="nota">As três perguntas são sempre as mesmas, palavra por palavra, em todas as cartas. É o que faz o morador esperar a próxima.</p>
+  </section>
+
+  <section class="naoimprime caixa">
+    <p class="caixa-h">Sua folha de controle</p>
+    <div class="tabela-wrap">
+      <table>
+        <thead><tr><th>Casa</th><th>Cód.</th><th>Apres.</th><th>Carta 1</th><th>Carta 2</th><th>Carta 3</th></tr></thead>
+        <tbody id="grade"></tbody>
+      </table>
+    </div>
+  </section>
+  <p class="mini naoimprime">Anote a data em cada coluna quando a carta sair.</p>
+</div>
+
+<script>
+var PERGUNTAS = [
+  "Como a Bíblia pode ajudar você?",
+  "Que esperança a Bíblia nos dá?",
+  "Será que você pode acreditar na Bíblia?"
+];
+var PORQUE = [
+  "Como não tem sido possível encontrá-lo(a) em casa, escrevo esta carta.",
+  "Escrevo porque não consegui falar com você pessoalmente. Achei que uma carta era melhor do que desistir.",
+  "Queria ter conversado com você pessoalmente, mas não deu. Então escrevo."
+];
+var FECHO = ["Atenciosamente,", "Obrigado(a) pela leitura.", "Até a próxima carta,"];
+
+var CARTAS = {
+  A: [
+    {t:"p", x:"Prezado(a) morador(a),"},
+    {t:"p", x:"Eu me chamo {NOME}. Eu e minha família fazemos parte de um trabalho voluntário que leva aos nossos vizinhos uma mensagem de esperança baseada na Bíblia. Somos Testemunhas de Jeová."},
+    {t:"porque"},
+    {t:"p", x:"Se o(a) senhor(a) permitir, gostaria de enviar, além desta, mais três cartas. Cada uma responde uma pergunta, com textos da Bíblia:"},
+    {t:"perguntas"},
+    {t:"p", x:"Com a sua própria Bíblia em mãos, poderá se certificar do que está escrito."},
+    {t:"p", x:"Caso deseje entrar em contato, pode mandar mensagem para {CANAL}, ou escrever para o endereço do Salão do Reino que está no envelope."},
+    {t:"fecho"},
+    {t:"assina"}
+  ],
+  B: [
+    {t:"p", x:"Olá. Meu nome é {NOME}, e sou uma das Testemunhas de Jeová."},
+    {t:"porque"},
+    {t:"p", x:"Tem um provérbio na Bíblia que diz: “Como água fresca para a alma cansada, assim é a notícia boa de uma terra distante.” (Provérbios 25:25). Foi mais ou menos com essa intenção que eu escrevi."},
+    {t:"p", x:"Nos próximos meses quero te mandar mais três cartas, curtas como esta. Cada uma responde uma pergunta:"},
+    {t:"perguntas"},
+    {t:"p", x:"Com a sua Bíblia do lado, dá para conferir cada texto."},
+    {t:"p", x:"Não vou pedir nada em nenhuma delas. Se quiser conversar, é só chamar no {CANAL}. Se preferir só ler, tudo bem também."},
+    {t:"fecho"},
+    {t:"assina"}
+  ],
+  C: [
+    {t:"p", x:"Oi, tudo bem? Meu nome é {NOME}. Sou Testemunha de Jeová."},
+    {t:"porque"},
+    {t:"p", x:"Todo mundo enfrenta coisa difícil — saúde, dinheiro, a perda de alguém querido, injustiça. Comigo não é diferente. E o que mais me ajudou a não perder o chão foi o que a Bíblia diz sobre o futuro."},
+    {t:"p", x:"Queria dividir isso com você em três cartas curtas, uma de cada vez:"},
+    {t:"perguntas"},
+    {t:"p", x:"Em todas elas você vai poder conferir os textos na sua própria Bíblia."},
+    {t:"p", x:"Se quiser conversar, é só chamar no {CANAL}."},
+    {t:"fecho"},
+    {t:"assina"}
+  ]
+};
+
+var estado = {carta:"B", porque:0, fecho:0, tam:1};
+var TAMS = ["1rem","1.15rem","1.32rem","1.5rem"];
+
+function guardar(k,v){ try{ localStorage.setItem("cartas-"+k, v); }catch(e){} }
+function ler(k,d){ try{ var v=localStorage.getItem("cartas-"+k); return v===null?d:v; }catch(e){ return d; } }
+
+var elNome = document.getElementById("nome");
+var elCanal = document.getElementById("canal");
+elNome.value = ler("nome","");
+elCanal.value = ler("canal","");
+estado.tam = parseInt(ler("tam","1"),10);
+if(!(estado.tam >= 0 && estado.tam < TAMS.length)) estado.tam = 1;
+
+function nome(){ return elNome.value.trim() || "[seu nome]"; }
+function canal(){ return elCanal.value.trim() || "(canal do projeto)"; }
+function troca(s){ return s.replace(/\{NOME\}/g, nome()).replace(/\{CANAL\}/g, canal()); }
+
+function linhas(){
+  var out = [];
+  CARTAS[estado.carta].forEach(function(b){
+    if(b.t === "p") out.push({tipo:"p", txt:troca(b.x)});
+    else if(b.t === "porque") out.push({tipo:"p", txt:PORQUE[estado.porque]});
+    else if(b.t === "fecho") out.push({tipo:"p", txt:FECHO[estado.fecho]});
+    else if(b.t === "assina") out.push({tipo:"assina", txt:nome()});
+    else if(b.t === "perguntas") out.push({tipo:"perguntas", itens:PERGUNTAS});
+  });
+  return out;
+}
+
+function desenha(){
+  var alvo = document.getElementById("carta");
+  alvo.textContent = "";
+  document.documentElement.style.setProperty("--corpo", TAMS[estado.tam]);
+  linhas().forEach(function(l){
+    var el;
+    if(l.tipo === "perguntas"){
+      el = document.createElement("ul");
+      el.className = "perguntas bloco";
+      l.itens.forEach(function(q){
+        var li = document.createElement("li");
+        li.textContent = q;
+        el.appendChild(li);
+      });
+    } else {
+      el = document.createElement("p");
+      el.className = l.tipo === "assina" ? "assina bloco" : "bloco";
+      el.textContent = l.txt;
+    }
+    el.tabIndex = 0;
+    el.addEventListener("click", function(){ el.classList.toggle("feito"); });
+    el.addEventListener("keydown", function(ev){
+      if(ev.key === "Enter" || ev.key === " "){ ev.preventDefault(); el.classList.toggle("feito"); }
+    });
+    alvo.appendChild(el);
+  });
+  document.getElementById("codigo").textContent =
+    estado.carta + (estado.porque + 1) + "-" + (estado.fecho + 1);
+}
+
+function texto(){
+  return linhas().map(function(l){
+    if(l.tipo === "perguntas") return l.itens.map(function(q){ return "• " + q; }).join("\n");
+    return l.txt;
+  }).join("\n\n");
+}
+
+document.getElementById("escolha-carta").addEventListener("click", function(ev){
+  var b = ev.target.closest("button[data-carta]");
+  if(!b) return;
+  estado.carta = b.dataset.carta;
+  [].forEach.call(this.querySelectorAll("button"), function(x){
+    x.setAttribute("aria-pressed", String(x === b));
+  });
+  desenha();
+});
+
+[].forEach.call(document.querySelectorAll(".chip"), function(c){
+  c.addEventListener("click", function(){
+    var slot = c.dataset.slot;
+    estado[slot] = parseInt(c.dataset.i, 10);
+    [].forEach.call(document.querySelectorAll('.chip[data-slot="' + slot + '"]'), function(x){
+      x.setAttribute("aria-pressed", String(x === c));
+    });
+    desenha();
+  });
+});
+
+elNome.addEventListener("input", function(){ guardar("nome", elNome.value); desenha(); });
+elCanal.addEventListener("input", function(){ guardar("canal", elCanal.value); desenha(); });
+
+document.getElementById("maior").addEventListener("click", function(){
+  estado.tam = Math.min(TAMS.length - 1, estado.tam + 1); guardar("tam", estado.tam); desenha();
+});
+document.getElementById("menor").addEventListener("click", function(){
+  estado.tam = Math.max(0, estado.tam - 1); guardar("tam", estado.tam); desenha();
+});
+document.getElementById("limpar").addEventListener("click", function(){
+  [].forEach.call(document.querySelectorAll(".bloco"), function(b){ b.classList.remove("feito"); });
+});
+document.getElementById("imprimir").addEventListener("click", function(){ window.print(); });
+
+var btCopiar = document.getElementById("copiar");
+btCopiar.addEventListener("click", function(){
+  var t = texto();
+  function ok(){ btCopiar.textContent = "Copiado"; setTimeout(function(){ btCopiar.textContent = "Copiar"; }, 1600); }
+  function selecionar(){
+    var r = document.createRange();
+    r.selectNodeContents(document.getElementById("carta"));
+    var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+    btCopiar.textContent = "Selecionado";
+    setTimeout(function(){ btCopiar.textContent = "Copiar"; }, 1600);
+  }
+  try{ navigator.clipboard.writeText(t).then(ok, selecionar); }catch(e){ selecionar(); }
+});
+
+var grade = document.getElementById("grade");
+for(var i = 0; i < 10; i++){
+  var tr = document.createElement("tr");
+  for(var j = 0; j < 6; j++){
+    var td = document.createElement("td");
+    td.className = "vazio";
+    tr.appendChild(td);
+  }
+  grade.appendChild(tr);
+}
+
+desenha();
+</script>
+</body>
+</html>
