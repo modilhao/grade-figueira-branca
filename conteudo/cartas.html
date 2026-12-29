@@ -39,7 +39,9 @@ input[type=text]:focus-visible{outline:2px solid var(--azul);outline-offset:1px;
 @media(max-width:28rem){.campos{grid-template-columns:1fr}}
 .dica{font-size:.75rem;color:var(--ink3);margin:.45rem 0 0}
 
-.escolha{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+.escolha{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem}
+@media(max-width:26rem){.escolha{grid-template-columns:repeat(2,1fr)}}
+.variar-off{opacity:.4;pointer-events:none}
 .escolha button{font:inherit;font-weight:600;padding:.7rem .4rem;border-radius:6px;cursor:pointer;
   border:1px solid var(--line);background:var(--surface);color:var(--ink);display:grid;gap:.1rem;line-height:1.25}
 .escolha button .k{font-size:1.1rem;font-weight:700}
@@ -135,6 +137,7 @@ td.vazio{height:2rem}
       <button type="button" data-carta="A" aria-pressed="false"><span class="k">A</span><span class="n">Formal</span></button>
       <button type="button" data-carta="B" aria-pressed="true"><span class="k">B</span><span class="n">Meio do caminho</span></button>
       <button type="button" data-carta="C" aria-pressed="false"><span class="k">C</span><span class="n">Próxima</span></button>
+      <button type="button" data-carta="D" aria-pressed="false"><span class="k">D</span><span class="n">Da Nicole</span></button>
     </div>
     <p class="dica">A letra de cada casa já vem marcada na sua lista. Você não precisa escolher.</p>
   </section>
@@ -241,6 +244,16 @@ var CARTAS = {
     {t:"p", x:"Se quiser conversar, é só chamar no {CANAL}."},
     {t:"fecho"},
     {t:"assina"}
+  ],
+  D: [
+    {t:"p", x:"Prezado(a) morador(a),"},
+    {t:"p", x:"Eu me chamo {NOME}, e eu e minha família fazemos parte de um trabalho voluntário, onde levamos uma mensagem de esperança aos nossos vizinhos. Como não é possível encontrá-lo em casa, estou escrevendo esta carta."},
+    {t:"p", x:"A mensagem que levamos é de esperança de um futuro melhor, esperança essa baseada em textos da Bíblia. Se me permitir, gostaria de enviar-lhe, além desta, mais três cartas que responderão, usando textos bíblicos, as seguintes perguntas:"},
+    {t:"perguntas"},
+    {t:"p", x:"Acompanhando a carta juntamente com sua Bíblia, poderá se certificar do que está escrito."},
+    {t:"p", x:"Caso deseje entrar em contato, também poderá mandar mensagem no {CANAL}, ou pelo endereço do Salão do Reino das Testemunhas de Jeová, que se encontra no envelope desta carta."},
+    {t:"p", x:"Atenciosamente,"},
+    {t:"assina"}
   ]
 };
 
@@ -299,8 +312,10 @@ function desenha(){
     });
     alvo.appendChild(el);
   });
-  document.getElementById("codigo").textContent =
+  var fixa = estado.carta === "D";
+  document.getElementById("codigo").textContent = fixa ? "D" :
     estado.carta + (estado.porque + 1) + "-" + (estado.fecho + 1);
+  [].forEach.call(document.querySelectorAll(".chip"), function(c){ c.closest(".variar").classList.toggle("variar-off", fixa); });
 }
 
 function texto(){
