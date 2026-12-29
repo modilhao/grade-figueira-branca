@@ -1,6 +1,6 @@
 const fs = require('fs');
 const path = require('path');
-const { codigo, liberado } = require('./_acesso');
+const { codigo, liberado, aberto } = require('./_acesso');
 
 // Páginas servidas atrás do código. Lista fixa: nada de caminho vindo da URL.
 const PAGINAS = { site: { arquivo: 'site.html', rota: '/' }, cartas: { arquivo: 'cartas.html', rota: '/cartas' } };
@@ -29,6 +29,18 @@ function send(res, html, status) {
 }
 
 module.exports = (req, res) => {
+  const url0 = new URL(req.url, 'http://local');
+  const pedida0 = url0.searchParams.get('p');
+  const pagina0 = Object.prototype.hasOwnProperty.call(PAGINAS, pedida0) ? pedida0 : 'site';
+  if (aberto()) {
+    if (url0.searchParams.has('c')) { // link antigo com código: manda para a rota limpa
+      res.statusCode = 302;
+      res.setHeader('Location', PAGINAS[pagina0].rota);
+      res.setHeader('Cache-Control', 'no-store');
+      return res.end();
+    }
+    return send(res, fs.readFileSync(path.join(process.cwd(), 'conteudo', PAGINAS[pagina0].arquivo), 'utf8'));
+  }
   const CODIGO = codigo();
   if (!CODIGO) return send(res, login(false, true), 503);
   const url = new URL(req.url, 'http://local');

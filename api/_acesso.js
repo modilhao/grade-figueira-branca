@@ -10,8 +10,14 @@ function cookies(req) {
 function codigo() {
   return (process.env.CODIGO || '').trim().toLowerCase();
 }
+// Sem código desde 29.12.2026: a grade abre direto pelo link.
+// Para voltar a exigir o código, crie na Vercel a variável EXIGIR_CODIGO=sim (e mantenha CODIGO).
+function aberto() {
+  return (process.env.EXIGIR_CODIGO || '').trim().toLowerCase() !== 'sim';
+}
 function liberado(req) {
+  if (aberto()) return true;
   const c = codigo();
   return !!c && cookies(req).gc === c;
 }
-module.exports = { cookies, codigo, liberado };
+module.exports = { cookies, codigo, liberado, aberto };
